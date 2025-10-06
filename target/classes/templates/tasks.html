@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Your Tasks</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<h2>Your Tasks</h2>
+<div>
+  <a th:href="@{/tasks/add}">+ Add Task</a> |
+  <a th:href="@{/logout}">Logout</a>
+</div>
+
+<div>
+  <h3>Summary</h3>
+  <p>Total: <span th:text="${analytics.total}"></span></p>
+  <p>Completed: <span th:text="${analytics.completed}"></span></p>
+  <p>Completion Rate: <span th:text="${#numbers.formatDecimal(analytics.completionRate, 2, 'POINT')}"></span>%</p>
+  <p>Overdue: <span th:text="${analytics.overdue}"></span></p>
+
+  <h4>Tasks by Category</h4>
+  <ul>
+    <li th:each="entry: ${analytics.perCategory}">
+      <span th:text="${entry.key}"></span> : <span th:text="${entry.value}"></span>
+    </li>
+  </ul>
+</div>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Title</th><th>Category</th><th>Priority</th><th>Deadline</th><th>Status</th><th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr th:each="task : ${tasks}">
+      <td th:text="${task.title}"></td>
+      <td th:text="${task.category}"></td>
+      <td th:text="${task.priority}"></td>
+      <td th:text="${task.deadline}"></td>
+      <td th:text="${task.completed ? 'Done' : 'Pending'}"></td>
+      <td>
+        <a th:href="@{|/tasks/edit/${task.id}|}">Edit</a> |
+        <a th:href="@{|/tasks/delete/${task.id}|}" onclick="return confirm('Delete?')">Delete</a>
+        <span th:if="${!task.completed}"> | <a th:href="@{|/tasks/complete/${task.id}|}">Complete</a></span>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</body>
+</html>

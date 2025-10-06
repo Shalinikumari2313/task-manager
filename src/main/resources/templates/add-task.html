@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Add Task</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<h2>Add Task</h2>
+<form th:action="@{/tasks/add}" method="post" th:object="${task}">
+  <div><label>Title:</label><input type="text" th:field="*{title}" required/></div>
+  <div><label>Description:</label><textarea th:field="*{description}"></textarea></div>
+  <div>
+    <label>Category:</label>
+    <select th:field="*{category}">
+      <option th:each="c : ${categories}" th:value="${c}" th:text="${c}"></option>
+    </select>
+  </div>
+  <div><label>Deadline:</label><input type="date" th:field="*{deadline}"/></div>
+  <div><button type="submit">Add</button> | <a th:href="@{/tasks}">Cancel</a></div>
+</form>
+</body>
+</html>
